@@ -1,6 +1,9 @@
 import type { IconLink, LinkItem } from "./types";
 import { A } from "./work";
 
+// Prefix for files in /public when the site is served from a subpath (GitHub Pages).
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const site = {
   name: "Abdullah Al Galib",
   url: "https://galibcreatives.vercel.app",
@@ -13,10 +16,10 @@ export const site = {
 
 export const media = {
   // bg-image.png with brighter fold highlights, upscaled to 3840px with light sharpening and grain against banding.
-  heroBackground: "/hero-silk.jpg",
+  heroBackground: `${base}/hero-silk.jpg`,
   showreel: `${A}/video/nsave-invest-loop.mp4`,
   showreelPoster: `${A}/poster/hero-invest.jpg`,
-  portrait: "/galib.avif",
+  portrait: `${base}/galib.avif`,
   ogImage: `${A}/og.jpg`,
   favicon: `${A}/favicon.svg`,
 };
@@ -50,7 +53,7 @@ export const experience = [
   {
     company: "MatchBD",
     // matchbd.png's shape filled with the brand's velvet.
-    logo: "/logos/matchbd-velvet.png",
+    logo: `${base}/logos/matchbd-velvet.png`,
     url: "https://www.matchbd.com",
     color: "#953569",
     meta: "Matrimonial app · Bangladesh",
@@ -64,7 +67,7 @@ export const experience = [
   },
   {
     company: "Nsave",
-    logo: "/logos/nsave.svg",
+    logo: `${base}/logos/nsave.svg`,
     url: "https://www.nsave.com",
     color: "#D60705",
     meta: "Remote · 1 year 2 months",
@@ -77,7 +80,7 @@ export const experience = [
   },
   {
     company: "Munchies",
-    logo: "/logos/munchies.png",
+    logo: `${base}/logos/munchies.png`,
     // No url: munchies.com.bd shows a "domain expired" page (checked 2026-12-18).
     color: "#ff2fff",
     meta: "Promo",
@@ -107,11 +110,11 @@ export const services = [
 
 // App icons: Adobe's current Ae and Pr from Wikimedia Commons, the rest from devicon (MIT).
 export const tools = [
-  { name: "After Effects", icon: "/icons/after-effects.svg" },
-  { name: "Premiere Pro", icon: "/icons/premiere-pro.svg" },
-  { name: "Photoshop", icon: "/icons/photoshop.svg" },
-  { name: "Illustrator", icon: "/icons/illustrator.svg" },
-  { name: "Blender", icon: "/icons/blender.svg" },
+  { name: "After Effects", icon: `${base}/icons/after-effects.svg` },
+  { name: "Premiere Pro", icon: `${base}/icons/premiere-pro.svg` },
+  { name: "Photoshop", icon: `${base}/icons/photoshop.svg` },
+  { name: "Illustrator", icon: `${base}/icons/illustrator.svg` },
+  { name: "Blender", icon: `${base}/icons/blender.svg` },
 ];
 
 export const about = [
