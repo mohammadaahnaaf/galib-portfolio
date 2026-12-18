@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import { contactLinks, site } from "@/data/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { IconLinks } from "@/components/ui/IconLinks";
@@ -21,18 +20,17 @@ export function Contact() {
   );
 }
 
-async function currentYear() {
-  "use cache";
-  cacheLife("max");
+// Static export: the year is fixed at build time (each deploy refreshes it).
+function currentYear() {
   return new Date().getFullYear();
 }
 
-export async function Footer() {
+export function Footer() {
   return (
     <footer className="border-t border-line py-7 text-[13px] text-dim">
       <Container className="flex flex-wrap justify-between gap-5">
         <span>
-          © {await currentYear()} {site.name}
+          © {currentYear()} {site.name}
         </span>
         <span>Motion · Graphic · Creative Direction</span>
       </Container>
